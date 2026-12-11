@@ -1,0 +1,113 @@
+# SmartBMS Touch – ScanLabs Smart BMS Data Extractor for ESP32 (SSBdE32-CYD)
+
+Bluetooth (BLE) BMS monitor for **JK** and **DALY** smart BMS, built on low-cost ESP32 boards:
+the "Cheap Yellow Display" (CYD) touch screens and a plain ESP32 module without display (**Node**).
+
+**BUILD YOURSELF** – guide and support on http://www.smartbms.it<br>
+**FORUM** – https://dalybmswifi.com/forum<br>
+**INSTALL FROM THE BROWSER** – https://www.dalybmswifi.com/install/ (Chrome or Edge on a computer)
+
+> This repository contains only the public material: ready-to-flash firmware, release notes and
+> documentation. The source code is not published. See [LICENSE.md](LICENSE.md) before use.
+
+## Supported BMS
+
+- **JK BMS** with Bluetooth (JK02 protocol, e.g. JK-B2A20S20P , JK-PB2x )
+- **DALY** smart BMS with Bluetooth ( Tested on former and New models)
+
+## Supported hardware
+
+| Firmware     | Board                                            | Notes                                            |
+| ------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `28`         | CYD 2.8″ 320×240 (ESP32-2432S028)                | touch display                                    |
+| `35-ST7796`  | ESP32 3.5″ 480×320, ST7796 controller            | touch display                                    |
+| `35-ILI9488` | ESP32 3.5″ 480×320, ILI9488 controller           | **experimental**, not yet tested on a real board |
+| `node`       | ESP32-WROOM NodeMCU DevKit, no display, no PSRAM | used only from its web pages                     |
+
+All boards are classic ESP32 with 4 MB flash. **PSRAM is detected at boot**: the same firmware runs on boards with and without PSRAM, but some features need it (table below). Most 2.8″ ESP32-2432S028 boards have no PSRAM: check your board.
+
+## Two roles
+
+- **Server** – connects to up to TWO  BMS over Bluetooth LE and publishes the data (web pages, MQTT, Modbus TCP, Home Assistant, remote displays).
+- **Display** – shows the data of one or more Servers, received over MQTT or Modbus TCP. No Bluetooth LE.
+
+## Features by hardware
+
+| Feature                                                         | Node<br>(no display, no PSRAM) | Display board<br>**without** PSRAM                  | Display board<br>**with** PSRAM |
+| --------------------------------------------------------------- |:------------------------------:|:---------------------------------------------------:|:-------------------------------:|
+| **Server role** (BMS over Bluetooth)                            | ✅                              | ⚠️ possible, not recommended                         | ✅                               |
+| **Display role** (data from a Server)                           | –                              | ✅ recommended                                       | ✅                               |
+| *As Server*                                                     |                                |                                                     |                                 |
+| BMS connected at the same time                                  | 1                              | 1                                                   | 2 ¹                             |
+| Local touch screen                                              | –                              | ✅                                                   | ✅                               |
+| Web pages, charts, power and SOC history                        | ✅                              | ✅                                                   | ✅                               |
+| MQTT publish (JSON / flat), Last Will                           | ✅                              | ✅                                                   | ✅                               |
+| MQTT over **TLS**                                               | ✅                              | ❌ not enough RAM: use plain MQTT                    | ✅                               |
+| Home Assistant MQTT discovery                                   | ✅                              | ✅ (plain MQTT)                                      | ✅                               |
+| Modbus TCP server and client                                    | ✅                              | ✅                                                   | ✅                               |
+| Packets for remote Tasmota / SmartBMS Touch displays            | ✅                              | ✅                                                   | ✅                               |
+| BLE repeater (the original BMS app connects through the device) | –                              | ✅                                                   | ✅                               |
+| Display mirror in the browser                                   | –                              | –                                                   | ✅                               |
+| Over-the-air self update                                        | ✅                              | ⚠️ not enough RAM: update with the browser installer | ✅                               |
+| *As Display*                                                    |                                |                                                     |                                 |
+| Data from a Server over MQTT                                    | –                              | ✅                                                   | ✅                               |
+| Data from a Server over MQTT with TLS                           | –                              | ⚠️ possible, little RAM left                         | ✅                               |
+| Data from a Server over Modbus TCP                              | –                              | ✅                                                   | ✅                               |
+| Dashboards (BMS shown)                                          | –                              | up to 2                                             | up to 8                         |
+| Automatic setup from `config.txt` ²                             | –                              | ✅                                                   | ✅                               |
+| Over-the-air self update                                        | –                              | ✅                                                   | ✅                               |
+| *Common*                                                        |                                |                                                     |                                 |
+| WiFi setup from the browser installer (Improv)                  | ✅                              | ✅                                                   | ✅                               |
+| Fallback access point `SSBdE32-CYD` (QR code on the screen)     | ✅ (no QR)                      | ✅                                                   | ✅                               |
+
+¹ The second BMS needs both PSRAM and a licence.<br>
+² Put the `config.txt` exported by a Server ("GENERATE TASMOTA CONFIG") or by the ESP8266 SmartBMS Bridge (aka SSBdE ) in the root of the file system (web page File manager) and restart: the board becomes a Display over MQTT with the WiFi and broker of the Server , deletes the file and restarts. No effect on the Node.
+
+## Licence: features and limits
+
+The licence is tied to the chip and checked online at boot. **The Display role needs no licence.**
+Running in **Unknown** mode: the Server remains operational with the limits listed below.
+
+| Function                                              | Supporter                       | Unknown                                        |
+| ----------------------------------------------------- | ------------------------------- | ---------------------------------------------- |
+| BMS connected                                         | 2 (the second also needs PSRAM) | **1**                                          |
+| MQTT publish interval                                 | from 1 s                        | **minimum 60 s**                               |
+| Modbus TCP server registers update                    | at every BMS reading (1 s)      | **every 60 s**                                 |
+| Local screen refresh                                  | normal                          | **at most every 10 s**                         |
+| DashBoard ID and name for remote displays             | 1–99, configurable              | **fixed to 1**                                 |
+| Remote display options                                | all                             | some options disabled                          |
+| Remote display packets of BMS 2                       | sent                            | not sent                                       |
+| MQTT commands (charge / discharge / balance switches) | ✅                               | **not executed**                               |
+| Boot                                                  | normal                          | "not verified" screen for 10 s (can be closed) |
+
+Always available without limits: BMS reading, web pages, charts and history, display
+mirror, BLE repeater, screen settings and touch calibration, self update.
+
+Licence and support: http://www.smartbms.it – https://dalybmswifi.com/forum
+
+## Install
+
+- **Browser (recommended):** https://www.dalybmswifi.com/install/ – choose the board, press Install,
+  then **Connect to Wi-Fi**. Details in [docs/INSTALL.md](docs/INSTALL.md).
+- **esptool / other flashers:** files in [firmware/](firmware/) – see [firmware/README.md](firmware/README.md).
+
+A complete installation erases settings and history; Supporter status stays valid (it belongs to the chip).
+Installed boards update themselves over the air.
+
+## Release notes
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Disclaimer
+
+SmartBMS Touch (Smart BMS Data Extractor for ESP32) is a ScanLabs **DIY (Do It Yourself)** project,
+provided free of charge and **without any warranty**. The creators and maintainers are not responsible
+for any issue, damage or consequence arising from building or using it: **use it entirely at your own
+risk**. Working on batteries and BMS can be dangerous. Partial or full sharing of this material is
+allowed only if ScanLabs is explicitly acknowledged and referenced as the original owner. Unless
+explicitly agreed, modifying the web page layout is not permitted. Full terms in [LICENSE.md](LICENSE.md).
+
+JK / Jikong, DALY, Tasmota and Home Assistant are trademarks of their respective owners. This project
+is not affiliated with or endorsed by them.
+
+© 2026 ScanLabs Eng. – www.SmartBMS.it
