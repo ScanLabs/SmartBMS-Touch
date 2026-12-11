@@ -60,12 +60,12 @@ All boards are classic ESP32 with 4 MB flash. **PSRAM is detected at boot**: the
 | WiFi setup from the browser installer (Improv)                  | ✅                              | ✅                                                   | ✅                               |
 | Fallback access point `SSBdE32-CYD` (QR code on the screen)     | ✅ (no QR)                      | ✅                                                   | ✅                               |
 
-¹ The second BMS needs both PSRAM and a licence.<br>
+¹ The second BMS needs both PSRAM and Supporter status.<br>
 ² Put the `config.txt` exported by a Server ("GENERATE TASMOTA CONFIG") or by the ESP8266 SmartBMS Bridge (aka SSBdE ) in the root of the file system (web page File manager) and restart: the board becomes a Display over MQTT with the WiFi and broker of the Server , deletes the file and restarts. No effect on the Node.
 
-## Licence: features and limits
+## Supporter: features and limits
 
-The licence is tied to the chip and checked online at boot. **The Display role needs no licence.**
+A **Supporter** is anyone who supports the project in some way, donations included. Supporter status is tied to the chip and checked online at boot; any other board is **Unknown**. **The Display role has no limits.**
 Running in **Unknown** mode: the Server remains operational with the limits listed below.
 
 | Function                                              | Supporter                       | Unknown                                        |
@@ -83,7 +83,7 @@ Running in **Unknown** mode: the Server remains operational with the limits list
 Always available without limits: BMS reading, web pages, charts and history, display
 mirror, BLE repeater, screen settings and touch calibration, self update.
 
-Licence and support: http://www.smartbms.it – https://dalybmswifi.com/forum
+Become a Supporter, help: http://www.smartbms.it – https://dalybmswifi.com/forum
 
 ## Install
 

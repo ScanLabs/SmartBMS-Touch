@@ -1,0 +1,8 @@
+# public material only: no sources, backups or work files
+*.bk
+*.tmp
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

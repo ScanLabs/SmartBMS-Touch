@@ -25,4 +25,4 @@ otherwise connect to the access point and open http://192.168.4.1/wifi.html.
 
 ## Updates
 Installed boards update themselves over the air (firmware and web pages). A complete installation
-erases settings and history; the licence stays valid.
+erases settings and history; the Supporter status stays valid.
