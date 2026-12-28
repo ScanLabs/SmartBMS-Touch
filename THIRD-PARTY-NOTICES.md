@@ -11,6 +11,7 @@ the full licence texts are available at the links.
 | LVGL | LVGL LLC | MIT – https://github.com/lvgl/lvgl |
 | TFT_eSPI | Bodmer | FreeBSD, with MIT and other parts – https://github.com/Bodmer/TFT_eSPI |
 | LVGL_CYD (adapted) | see its repository | see its repository |
+| QR Code generator (QR of the access point) | Project Nayuki | MIT – https://github.com/nayuki/QR-Code-generator |
 | ArduinoJson | Benoît Blanchon | MIT – https://github.com/bblanchon/ArduinoJson |
 | PubSubClient | Nick O'Leary | MIT – https://github.com/knolleary/pubsubclient |
 | ESP Web Tools (browser installer page) | Nabu Casa / ESPHome | Apache-2.0 – https://github.com/esphome/esp-web-tools |

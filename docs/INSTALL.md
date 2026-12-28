@@ -14,7 +14,8 @@ To change the WiFi network of a board already installed, without reinstalling: p
 its port and use **Connect to Wi-Fi**. If the option does not appear, wait for the board to finish
 starting and try again.
 
-Without a WiFi network the board starts the access point **SSBdE32-CYD**: on a display scan the QR code,
+Without a WiFi network the board starts the access point **SmartBMS-Touch-XXXXXX** (XXXXXX = last 6 digits
+of the board's MAC address): on a display scan the QR code,
 otherwise connect to the access point and open http://192.168.4.1/wifi.html.
 
 ## Problems

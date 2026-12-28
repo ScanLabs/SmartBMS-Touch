@@ -1,5 +1,42 @@
 # Release notes – SmartBMS Touch (SSBdE32-CYD)
 
+## 3.0.1 – December 2026
+
+- Minor bug fix
+
+## 3.0.0 – December 2026
+
+- **New – BMS:** JBD (Xiaoxiang) support; up to 8 BMS at the same time on boards with PSRAM.
+- **New – BLE page:** add a BMS by its address; per-BMS signal indicator, packets and bit/s;
+  repeater shown on its BMS.
+- **New – display:** brightness slider with AUTO mode (light sensor), also from the web page;
+  ring-style and speedometer-style SOC widgets, selectable in Local Display.
+- **New – display mirror:** Copy / Save PNG of the screen, selectable frame rate.
+- **New:** diagnostics log in System Config, for troubleshooting.
+- **New:** ScanLabs Engineering splash screen at power-on (about 5 s, tap the screen to skip).
+- **Change:** cleaner serial console (only the boot summary and the IP address) and lighter web pages.
+- **Fix – Bluetooth:** more stable connections with many BMS; stuck connections recover by themselves;
+  a BMS with a weak signal is retried less often so it does not disturb the others.
+- **Fix:** a BMS saved with the wrong type is corrected at the next connection.
+- **Fix – BMS search:** faster with many Bluetooth devices around: devices that do not accept connections
+  are no longer tested, and SEARCH ADD skips the devices already found not to be a BMS (SEARCH NEW tests
+  everything again).
+- **Fix:** repeater icon cut off in the All BMS page.
+- **Fix – BLE repeater:** reliable start. The BMS is learned from the board's own connection to it, so it no
+  longer has to be free and visible at boot; the repeater stays silent until the BMS is connected. The first
+  time for a BMS the board restarts once by itself. The display and the BLE page show the state and the reason
+  of any problem.
+- **New – BLE repeater:** option "Name with Rep-" (display and BLE page, off by default): the repeater
+  advertises as `Rep-<BMS name>`, so phone apps (Android) show it apart from the real BMS. Applied at once,
+  without a restart.
+- **New – setup:** the fallback access point is now named `SmartBMS-Touch-XXXXXX` (last 6 digits of the
+  board's MAC address), so new boards can be told apart; the QR code on the screen follows the name.
+- **New – Display role:** the brightness follows the Display page of the Server (levels Max / Med / Low
+  with their times, AutoBrightness), like the Tasmota displays.
+- **Change – 3.5" boards:** new boards, or after a factory reset, start rotated by 180° with the touch
+  X axis inverted (can be changed in the LCD settings).
+- **Change:** the web pages are titled "SmartBMS Touch (SSBdE32-CYD)".
+
 ## 2.0.1 – December 2026
 
 Maintenance release for Servers with two BMS.

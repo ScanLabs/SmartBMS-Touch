@@ -16,10 +16,10 @@ Classic ESP32, 4 MB flash. Example on COM5:
 
 ```
 # complete installation (erases everything)
-esptool --chip esp32 --port COM5 --baud 921600 write_flash 0x0 SSBdE32-CYD-28-2.0.0-factory.bin
+esptool --chip esp32 --port COM5 --baud 921600 write_flash 0x0 SSBdE32-CYD-28-3.0.0-factory.bin
 
 # firmware only, settings kept
-esptool --chip esp32 --port COM5 --baud 921600 write_flash 0x10000 SSBdE32-CYD-28-2.0.0-ota.bin
+esptool --chip esp32 --port COM5 --baud 921600 write_flash 0x10000 SSBdE32-CYD-28-3.0.0-ota.bin
 ```
 
 Use `--baud 460800` if writing fails. A wrong board type does not damage the board: install the right one.
