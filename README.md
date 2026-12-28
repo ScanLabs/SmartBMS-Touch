@@ -1,8 +1,13 @@
 # SmartBMS Touch – ScanLabs Smart BMS Data Extractor for ESP32 (SSBdE32-CYD)
 
 <!-- release:start -->
-**Latest release: 3.0.1** (28 December 2026) - [release notes](CHANGELOG.md)<br>
-**Install from the browser:** https://www.scanlabs.it/install/cyd/ (Chrome or Edge on a computer)<br>
+**Latest release: 3.0.1** (28 December 2026) - [release notes](CHANGELOG.md)
+
+**[Install the firmware from your browser on www.ScanLabs.it](https://www.scanlabs.it/install/cyd/)**<br>
+Connect the board with a USB data cable, choose its type and press **Install**: no flashing tool needed. Use Chrome or Edge on a computer.
+It is a complete installation and erases the settings.
+
+**All ScanLabs firmware and web installers:** [www.scanlabs.it/downloads](https://www.scanlabs.it/downloads/)<br>
 **Web sites:** [www.ScanLabs.it](https://www.scanlabs.it) - [SmartBMS.it](https://www.smartbms.it)
 <!-- release:end -->
 
@@ -10,8 +15,7 @@ Bluetooth (BLE) BMS monitor for **JK**, **DALY** and **JBD** smart BMS, built on
 the "Cheap Yellow Display" (CYD) touch screens and a plain ESP32 module without display (**Node**).
 
 **BUILD YOURSELF** – guide and support on http://www.smartbms.it<br>
-**FORUM** – https://dalybmswifi.com/forum<br>
-**INSTALL FROM THE BROWSER** – https://www.dalybmswifi.com/install/ (Chrome or Edge on a computer)
+**FORUM** – https://dalybmswifi.com/forum
 
 > This repository contains only the public material: ready-to-flash firmware, release notes and
 > documentation. The source code is not published. See [LICENSE.md](LICENSE.md) before use.
@@ -95,7 +99,7 @@ Become a Supporter, help: http://www.smartbms.it – https://dalybmswifi.com/for
 
 ## Install
 
-- **Browser (recommended):** https://www.dalybmswifi.com/install/ – choose the board, press Install,
+- **Browser (recommended):** https://www.scanlabs.it/install/cyd/ – choose the board, press Install,
   then **Connect to Wi-Fi**. Details in [docs/INSTALL.md](docs/INSTALL.md).
 - **esptool / other flashers:** files in [firmware/](firmware/) – see [firmware/README.md](firmware/README.md).
 

@@ -9,7 +9,7 @@ One folder per version. For each board type (`28`, `35-ST7796`, `35-ILI9488`, `n
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
-The easiest way is the browser installer: https://www.dalybmswifi.com/install/
+The easiest way is the browser installer: https://www.scanlabs.it/install/cyd/
 
 ## esptool (advanced)
 Classic ESP32, 4 MB flash. Example on COM5:

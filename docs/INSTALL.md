@@ -1,7 +1,7 @@
 # Installation – SmartBMS Touch (SSBdE32-CYD)
 
 ## From the browser (recommended)
-1. Open https://www.dalybmswifi.com/install/ with **Chrome** or **Edge** on a computer
+1. Open https://www.scanlabs.it/install/cyd/ with **Chrome** or **Edge** on a computer
    (Firefox, Safari, phones and tablets are not supported).
 2. Connect the board with a USB **data** cable.
 3. Choose the board type and press **Install**; pick the port (usually `USB-SERIAL CH340`,
