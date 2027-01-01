@@ -8,13 +8,13 @@ Connect the board with a USB data cable, choose its type and press **Install**: 
 It is a complete installation and erases the settings.
 
 **All ScanLabs firmware and web installers:** [www.scanlabs.it/downloads](https://www.scanlabs.it/downloads/)<br>
-**Web sites:** [www.ScanLabs.it](https://www.scanlabs.it) - [SmartBMS.it](https://www.smartbms.it)
+**Web site:** [www.ScanLabs.it](https://www.scanlabs.it)
 <!-- release:end -->
 
 Bluetooth (BLE) BMS monitor for **JK**, **DALY** and **JBD** smart BMS, built on low-cost ESP32 boards:
 the "Cheap Yellow Display" (CYD) touch screens and a plain ESP32 module without display (**Node**).
 
-**BUILD YOURSELF** – guide and support on http://www.smartbms.it<br>
+**BUILD YOURSELF** – guide and support on https://www.scanlabs.it<br>
 **FORUM** – https://dalybmswifi.com/forum
 
 > This repository contains only the public material: ready-to-flash firmware, release notes and
@@ -76,10 +76,10 @@ All boards are classic ESP32 with 4 MB flash. **PSRAM is detected at boot**: the
 
 ## Supporter: features and limits
 
-A **Supporter** is anyone who supports the project in some way, donations included. Supporter status is tied to the chip and checked online at boot; any other board is **Unknown**. **The Display role has no limits.**
-Running in **Unknown** mode: the Server remains operational with the limits listed below.
+A **Supporter** is anyone who supports the project in some way, donations included. Supporter status is tied to the chip and checked online at boot; any other board is **Not a Supporter**. **The Display role has no limits.**
+Running as **Not a Supporter**: the Server remains operational with the limits listed below.
 
-| Function                                              | Supporter                       | Unknown                                        |
+| Function                                              | Supporter                       | Not a Supporter                                |
 | ----------------------------------------------------- | ------------------------------- | ---------------------------------------------- |
 | BMS connected                                         | up to 8 (from the second, PSRAM needed) | **1**                                  |
 | MQTT publish interval                                 | from 1 s                        | **minimum 60 s**                               |
@@ -95,7 +95,7 @@ Running in **Unknown** mode: the Server remains operational with the limits list
 Always available without limits: BMS reading, web pages, charts and history, display
 mirror, BLE repeater, screen settings and touch calibration, self update.
 
-Become a Supporter, help: http://www.smartbms.it – https://dalybmswifi.com/forum
+How to become a Supporter: see the Supporter section on https://www.scanlabs.it/projects/cyd/ – help: https://dalybmswifi.com/forum
 
 ## Install
 
@@ -122,4 +122,4 @@ explicitly agreed, modifying the web page layout is not permitted. Full terms in
 JK / Jikong, DALY, Tasmota and Home Assistant are trademarks of their respective owners. This project
 is not affiliated with or endorsed by them.
 
-© 2026 ScanLabs Eng. – www.SmartBMS.it
+© 2026 ScanLabs Eng. – www.ScanLabs.it
