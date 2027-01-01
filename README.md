@@ -1,7 +1,7 @@
 # SmartBMS Touch – ScanLabs Smart BMS Data Extractor for ESP32 (SSBdE32-CYD)
 
 <!-- release:start -->
-**Latest release: 3.0.1** (28 December 2026) - [release notes](CHANGELOG.md)
+**Latest release: 3.1.0** (31 December 2026) - [release notes](CHANGELOG.md)
 
 **[Install the firmware from your browser on www.ScanLabs.it](https://www.scanlabs.it/install/cyd/)**<br>
 Connect the board with a USB data cable, choose its type and press **Install**: no flashing tool needed. Use Chrome or Edge on a computer.

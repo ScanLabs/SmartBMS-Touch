@@ -1,5 +1,28 @@
 # Release notes – SmartBMS Touch (SSBdE32-CYD)
 
+## 3.1.0 – December 2026
+
+- **New – display, Dashboard:** a new Status page, as an alternative to the Classic one (boards with
+  PSRAM): SOC widget, cell list with bars that scrolls by itself or with the stylus, CHG / DSG / BAL
+  switches, total voltage and power, live current graph and alarm box. Tap the cells for the Cells page,
+  the switches for the Controls page, the alarm box for the list of alarms.
+- **New – display, Controls page:** large Charge / Discharge / Balance switches with confirmation
+  (boards with PSRAM). Open it from the Dashboard, or with a long press on the switches of the Classic
+  page. The Balance switch is available on JK only.
+- **New – display, Cells page styles:** "Columns" (cell voltages as columns, resistances as resistors)
+  and "Batteries" (cells as coloured batteries, resistances as resistors in a grid), besides the
+  numbers (boards with PSRAM).
+- **New – Local Display web page:** a single "Display layout" panel with pictures to choose the Status
+  page, the SOC widget (gauge, ring or speedometer, now also on the Dashboard) and the Cells page style.
+- **Change – Display web page:** the Tasmota display configuration is shown only in the Server role;
+  the manual download button has been removed.
+- **Change – Modbus web page:** the client JSON table now explains every value (register, unit, sign),
+  with an example.
+- **Change:** manuals and the IoT MQTT Panel Builder now come from www.scanlabs.it.
+- **Change:** info buttons in System Config explain the limits of boards without PSRAM.
+- **Fix:** the Cells page is drawn at once when it opens (no more delay the first time).
+- **Fix:** minor bug fixes.
+
 ## 3.0.1 – December 2026
 
 - Minor bug fix
